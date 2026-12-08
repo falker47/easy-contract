@@ -173,6 +173,7 @@ The current tests cover:
 - Mocked Gemini generation, model fallback and timeout configuration.
 - Prompt instructions for evidence-bound contract analysis.
 - Selected frontend structure and responsive report-layout requirements.
+- First-view fit: in headless Chrome, at 390×664, 768×1024, 1280×720 and 1440×900, the home, file-selected, loading and help states must not scroll or leave a control below the fold; the report may scroll, but its export and close actions must stay on screen. Touch formats also require 44 px targets. The test uses a local Chrome or Edge (or `CHROME_PATH`) and is skipped if none is found. `LAYOUT_SCREENSHOTS_DIR=<dir>` saves a screenshot per format and state.
 
 The tests do not perform a real Gemini API request, exercise a complete upload-to-report browser flow or validate the legal accuracy of generated analyses.
 
@@ -194,6 +195,8 @@ easy-contract/
 │   ├── analyze.js
 │   └── prompt.js
 ├── tests/
+│   ├── helpers/
+│   │   └── headless-chrome.js
 │   ├── analyze.test.js
 │   ├── prompt.test.js
 │   └── ui-layout.test.js
